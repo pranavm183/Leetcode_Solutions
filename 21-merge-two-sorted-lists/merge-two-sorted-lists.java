@@ -9,28 +9,24 @@
  * }
  */
 class Solution {
-    public ListNode mergeTwoLists(ListNode h1, ListNode h2) {
-        ListNode dummy=new ListNode();
-        ListNode head=dummy;
-        while(h1!=null && h2!=null){
-            if(h1.val>h2.val)
-               {
-                dummy.next=h2;
-                dummy=h2;
-                h2=h2.next;
-                }
-                else{
-                dummy.next=h1;
-                dummy=h1;
-                h1=h1.next;
-                }
-            
-        
-             
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        List<Integer> values=new ArrayList<>();
+
+        while(list1!=null){
+            values.add(list1.val);
+            list1=list1.next;
         }
-         if(h1==null)dummy.next=h2;
-         if(h2==null)dummy.next=h1;
-        return head.next;
+        while(list2!=null){
+            values.add(list2.val);
+            list2=list2.next;
+        }
+        Collections.sort(values);
+        ListNode dummy=new ListNode(-1);
+        ListNode current=dummy;
+        for(int val:values){
+            current.next=new ListNode(val);
+            current=current.next;
+        }
+        return dummy.next;
     }
-   
 }
