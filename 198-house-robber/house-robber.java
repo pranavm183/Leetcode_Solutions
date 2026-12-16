@@ -1,16 +1,13 @@
 class Solution {
     public int rob(int[] nums) {
-        int evenSum = 0;
-        int oddSum = 0;
-        
-        for (int i = 0; i < nums.length; i++) {
-            if (i % 2 == 0) {
-                evenSum = Math.max(evenSum + nums[i], oddSum);
-            } else {
-                oddSum = Math.max(oddSum + nums[i], evenSum);
-            }
+        int prev2=0;
+        int prev1=0;
+
+        for(int money:nums){
+            int current=Math.max(prev1,prev2+money);
+            prev2=prev1;
+            prev1=current;
         }
-        
-        return Math.max(evenSum, oddSum);
+        return prev1;
     }
 }
